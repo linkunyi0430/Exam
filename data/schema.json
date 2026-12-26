@@ -1,0 +1,25 @@
+{
+  "examFields": {
+    "id": "唯一編號",
+    "title": "標題",
+    "schoolYear": "學年度，如115",
+    "semester": "上學期/下學期",
+    "examType": "期中考/期末考/第一次段考等",
+    "grade": "1-6",
+    "subject": "科目",
+    "publisher": "出版社",
+    "city": "縣市",
+    "school": "學校或來源單位",
+    "unitRange": "考試範圍",
+    "sourceUrl": "原始出處網址",
+    "downloadUrl": "可直接下載網址，沒有則空字串",
+    "answerUrl": "答案下載網址，沒有則空字串",
+    "hasAnswer": "true/false",
+    "fileFormat": "PDF等",
+    "pages": "頁數",
+    "printQuality": "checked/unchecked/poor",
+    "licenseNote": "授權或來源說明",
+    "updatedAt": "YYYY-MM-DD",
+    "status": "published/pending/archived"
+  }
+}

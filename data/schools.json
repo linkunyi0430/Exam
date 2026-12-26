@@ -1,0 +1,56 @@
+[
+  {
+    "id": "taoyuan-dayuan",
+    "name": "桃園市大園國小",
+    "city": "桃園市",
+    "district": "大園區",
+    "sourceUrl": "https://school.edubaania.com/textbooks/e67a4c3e-3cd6-5cce-917d-9c93a75e4a7d.html",
+    "textbooks": [
+      {
+        "schoolYear": 115,
+        "grade": 1,
+        "subject": "國語",
+        "publisher": "康軒"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 1,
+        "subject": "數學",
+        "publisher": "翰林"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 1,
+        "subject": "英語",
+        "publisher": "何嘉仁"
+      }
+    ]
+  },
+  {
+    "id": "taoyuan-taoyuan",
+    "name": "桃園市桃園國小",
+    "city": "桃園市",
+    "district": "桃園區",
+    "sourceUrl": "https://school.edubaania.com/textbooks/042007bd-0889-56ec-ab75-4e964b1e6792.html",
+    "textbooks": [
+      {
+        "schoolYear": 115,
+        "grade": 1,
+        "subject": "國語",
+        "publisher": "翰林"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 1,
+        "subject": "數學",
+        "publisher": "翰林"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 1,
+        "subject": "英語",
+        "publisher": "何嘉仁"
+      }
+    ]
+  }
+]

@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>國小考試卷資料庫</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#f6f7f9;color:#1c2430}header{background:#14532d;color:#fff;padding:28px 18px}main{max-width:1080px;margin:auto;padding:18px}.card{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 12px #0001}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}label{font-size:14px;color:#52606d}select,input{width:100%;padding:11px;border:1px solid #ccd3da;border-radius:10px;margin-top:5px;font-size:16px}.tag{display:inline-block;background:#e8f5e9;color:#14532d;padding:3px 9px;border-radius:99px;margin:2px;font-size:13px}.btn{display:inline-block;background:#14532d;color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;margin:6px 6px 0 0}.btn.alt{background:#fff;color:#14532d;border:1px solid #14532d}.muted{color:#687482}.empty{text-align:center;padding:36px;color:#687482}footer{padding:24px;text-align:center;color:#687482;font-size:14px}</style></head><body>
+<header><h1>國小考試卷資料庫</h1><p>先查學校用哪一家版本，再找對應科目試卷下載練習。</p></header><main>
+<section class="card"><h2>查學校教科書版本</h2><div class="grid"><label>搜尋學校<input id="schoolQ" placeholder="例如：大園國小"></label><label>年級<select id="grade"><option value="">全部年級</option></select></label></div><div id="schools"></div></section>
+<section class="card"><h2>找考試卷</h2><div class="grid">
+<label>出版社<select id="publisher"><option value="">全部出版社</option></select></label>
+<label>科目<select id="subject"><option value="">全部科目</option></select></label>
+<label>年級<select id="examGrade"><option value="">全部年級</option></select></label>
+<label>學年度<select id="year"><option value="">全部學年度</option></select></label>
+<label>學期<select id="semester"><option value="">全部</option><option>上學期</option><option>下學期</option></select></label>
+<label>考試別<select id="type"><option value="">全部</option><option>期中考</option><option>期末考</option><option>第一次段考</option><option>第二次段考</option><option>第三次段考</option></select></label>
+</div><p id="count" class="muted"></p><div id="exams"></div></section>
+<section class="card"><h2>使用說明</h2><p>每份試卷會標示年份、出版社、科目、是否有答案與列印品質。沒有答案者會標示「未提供答案，請家長自行批改」。下載後建議以 A4、實際大小列印，先檢查是否切邊或模糊。</p><p class="muted" id="notice"></p></section>
+</main><footer>資料持續更新中，實際版本以學校公告為準。</footer>
+<script>
+const $=id=>document.getElementById(id);let DB={};
+async function load(){const names=['meta','publishers','subjects','schools','exams'];for(const n of names)DB[n]=await fetch('data/'+n+'.json').then(r=>r.json());
+$('notice').textContent=DB.meta.notice;
+for(let i=1;i<=6;i++){for(const id of['grade','examGrade']){let o=document.createElement('option');o.value=i;o.textContent=i+'年級';$(id).append(o)}}
+DB.publishers.forEach(p=>{let o=document.createElement('option');o.value=o.textContent=p.name;$('publisher').append(o)});
+DB.subjects.forEach(s=>{let o=document.createElement('option');o.value=o.textContent=s;$('subject').append(o)});
+[...new Set(DB.exams.map(e=>e.schoolYear))].sort((a,b)=>b-a).forEach(y=>{let o=document.createElement('option');o.value=y;o.textContent=y+'學年度';$('year').append(o)});
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',render));render()}
+function render(){const q=$('schoolQ').value.trim(),g=$('grade').value;
+$('schools').innerHTML=DB.schools.filter(s=>!q||s.name.includes(q)).map(s=>`<div class="card"><h3>${s.name}</h3><p class="muted">${s.city} ${s.district}</p>${s.textbooks.filter(t=>!g||t.grade==g).map(t=>`<span class="tag">${t.schoolYear}學年度 ${t.grade}年級 ${t.subject}：${t.publisher}</span>`).join('')}<br><a class="btn alt" target="_blank" rel="noopener" href="${s.sourceUrl}">查看來源</a></div>`).join('')||'<div class="empty">目前沒有符合的學校資料，持續補齊中。</div>';
+const f={publisher:$('publisher').value,subject:$('subject').value,grade:$('examGrade').value,schoolYear:$('year').value,semester:$('semester').value,examType:$('type').value};
+const list=DB.exams.filter(e=>e.status==='published'&&Object.entries(f).every(([k,v])=>!v||String(e[k])===String(v)));
+$('count').textContent='找到 '+list.length+' 份試卷';
+$('exams').innerHTML=list.map(e=>`<article class="card"><h3>${e.title}</h3><span class="tag">${e.schoolYear}學年度</span><span class="tag">${e.semester}</span><span class="tag">${e.examType}</span><span class="tag">${e.grade}年級</span><span class="tag">${e.subject}</span><span class="tag">${e.publisher}</span><p>${e.school||''} ${e.unitRange?'｜範圍：'+e.unitRange:''}</p><p class="muted">${e.hasAnswer?'附答案':'未提供答案，請家長自行批改'}｜列印品質：${e.printQuality==='checked'?'已檢查可清楚列印':'尚未檢查'}｜更新：${e.updatedAt}</p>${e.downloadUrl?`<a class="btn" href="${e.downloadUrl}">下載試卷</a>`:''}${e.answerUrl?`<a class="btn alt" href="${e.answerUrl}">下載答案</a>`:''}${e.sourceUrl?`<a class="btn alt" target="_blank" rel="noopener" href="${e.sourceUrl}">原始出處</a>`:''}</article>`).join('')||'<div class="empty">這個分類目前還沒有上架試卷，資料收集與檢查後會陸續加入。</div>'}
+load();
+</script></body></html>
