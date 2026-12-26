@@ -14,7 +14,7 @@
 </main><footer>資料持續更新中，實際版本以學校公告為準。</footer>
 <script>
 const $=id=>document.getElementById(id);let DB={};
-async function load(){const names=['meta','publishers','subjects','schools','exams','schools-roster-115','textbooks-115-north'];for(const n of names)DB[n]=await fetch('data/'+n+'.json').then(r=>r.json());DB.roster=DB['schools-roster-115'];
+async function load(){const names=['meta','publishers','subjects','schools','exams','schools-roster-115','textbooks-115-north-1','textbooks-115-north-2'];for(const n of names)DB[n]=await fetch('data/'+n+'.json').then(r=>r.json());DB.roster=DB['schools-roster-115'];
 $('notice').textContent=DB.meta.notice;
 for(let i=1;i<=6;i++){for(const id of['grade','examGrade']){let o=document.createElement('option');o.value=i;o.textContent=i+'年級';$(id).append(o)}}
 DB.publishers.forEach(p=>{let o=document.createElement('option');o.value=o.textContent=p.name;$('publisher').append(o)});
@@ -23,7 +23,7 @@ DB.subjects.forEach(s=>{let o=document.createElement('option');o.value=o.textCon
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',render));render()}
 function render(){const q=$('schoolQ').value.trim(),g=$('grade').value;
 const rosterHits=!q?[]:DB.roster.filter(s=>s.name.includes(q)||s.city.includes(q)).slice(0,30);
-$('schools').innerHTML=!q?'<div class="empty">請先輸入學校名稱搜尋，已收錄全國2,609所國小。</div>':rosterHits.map(s=>{const detail=DB.schools.find(d=>s.name.includes(d.name.replace(/^.*?(?=[^市縣區鄉鎮里]+國小)/,''))||d.name.includes(s.name.replace(/^(市立|縣立|私立|國立)/,'')));const north=(DB['textbooks-115-north']||[]).filter(t=>t.schoolCode===s.schoolCode&&(!g||t.grade==g));const books=north.length?north:(detail?detail.textbooks.filter(t=>!g||t.grade==g):[]);return `<div class="card"><h3>${s.name}</h3><p class="muted">${s.city} ${s.district}｜${s.address}</p>${books.length?books.map(t=>`<span class="tag">${t.schoolYear}學年度 ${t.grade}年級 ${t.subject}：${t.publisher}</span>`).join(''):'<span class="tag">教科書版本補齊中</span>'}<br>${s.website?`<a class="btn alt" target="_blank" rel="noopener" href="${s.website}">學校網站</a>`:''}</div>`}).join('')||'<div class="empty">目前沒有符合的學校資料，持續補齊中。</div>';
+$('schools').innerHTML=!q?'<div class="empty">請先輸入學校名稱搜尋，已收錄全國2,609所國小。</div>':rosterHits.map(s=>{const detail=DB.schools.find(d=>s.name.includes(d.name.replace(/^.*?(?=[^市縣區鄉鎮里]+國小)/,''))||d.name.includes(s.name.replace(/^(市立|縣立|私立|國立)/,'')));const north=(DB['textbooks-115-north-1','textbooks-115-north-2']||[]).filter(t=>t.schoolCode===s.schoolCode&&(!g||t.grade==g));const books=north.length?north:(detail?detail.textbooks.filter(t=>!g||t.grade==g):[]);return `<div class="card"><h3>${s.name}</h3><p class="muted">${s.city} ${s.district}｜${s.address}</p>${books.length?books.map(t=>`<span class="tag">${t.schoolYear}學年度 ${t.grade}年級 ${t.subject}：${t.publisher}</span>`).join(''):'<span class="tag">教科書版本補齊中</span>'}<br>${s.website?`<a class="btn alt" target="_blank" rel="noopener" href="${s.website}">學校網站</a>`:''}</div>`}).join('')||'<div class="empty">目前沒有符合的學校資料，持續補齊中。</div>';
 const f={publisher:$('publisher').value,subject:$('subject').value,grade:$('examGrade').value,schoolYear:$('year').value,semester:$('semester').value,examType:$('type').value};
 const list=DB.exams.filter(e=>e.status==='published'&&Object.entries(f).every(([k,v])=>!v||String(e[k])===String(v)));
 $('count').textContent='找到 '+list.length+' 份試卷';
