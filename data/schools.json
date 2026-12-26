@@ -1,5 +1,172 @@
 [
   {
+    "id": "ntpc-erqiao",
+    "name": "新北市二橋國小",
+    "city": "新北市",
+    "district": "鶯歌區",
+    "featured": true,
+    "address": "新北市鶯歌區二橋里中正三路106號",
+    "sourceUrl": "https://school.edubaania.com/elementary/f511f85c-43d7-57a8-a8b7-b14dae161ac8.html",
+    "textbooks": [
+      {
+        "schoolYear": 115,
+        "grade": 1,
+        "subject": "國語",
+        "publisher": "康軒"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 2,
+        "subject": "國語",
+        "publisher": "翰林"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 3,
+        "subject": "國語",
+        "publisher": "南一"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 4,
+        "subject": "國語",
+        "publisher": "南一"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 5,
+        "subject": "國語",
+        "publisher": "南一"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 6,
+        "subject": "國語",
+        "publisher": "南一"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 1,
+        "subject": "數學",
+        "publisher": "翰林"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 2,
+        "subject": "數學",
+        "publisher": "翰林"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 3,
+        "subject": "數學",
+        "publisher": "翰林"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 4,
+        "subject": "數學",
+        "publisher": "翰林"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 5,
+        "subject": "數學",
+        "publisher": "翰林"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 6,
+        "subject": "數學",
+        "publisher": "康軒"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 1,
+        "subject": "英語",
+        "publisher": "康軒"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 2,
+        "subject": "英語",
+        "publisher": "康軒"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 3,
+        "subject": "英語",
+        "publisher": "翰林"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 4,
+        "subject": "英語",
+        "publisher": "翰林"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 5,
+        "subject": "英語",
+        "publisher": "翰林"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 6,
+        "subject": "英語",
+        "publisher": "翰林"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 3,
+        "subject": "自然",
+        "publisher": "南一"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 4,
+        "subject": "自然",
+        "publisher": "南一"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 5,
+        "subject": "自然",
+        "publisher": "康軒"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 6,
+        "subject": "自然",
+        "publisher": "康軒"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 3,
+        "subject": "社會",
+        "publisher": "翰林"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 4,
+        "subject": "社會",
+        "publisher": "翰林"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 5,
+        "subject": "社會",
+        "publisher": "翰林"
+      },
+      {
+        "schoolYear": 115,
+        "grade": 6,
+        "subject": "社會",
+        "publisher": "南一"
+      }
+    ]
+  },
+  {
     "id": "taoyuan-dayuan",
     "name": "桃園市大園國小",
     "city": "桃園市",
