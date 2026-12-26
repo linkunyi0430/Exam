@@ -184,12 +184,6 @@
         "grade": 1,
         "subject": "數學",
         "publisher": "翰林"
-      },
-      {
-        "schoolYear": 115,
-        "grade": 1,
-        "subject": "英語",
-        "publisher": "何嘉仁"
       }
     ]
   },
@@ -211,12 +205,6 @@
         "grade": 1,
         "subject": "數學",
         "publisher": "翰林"
-      },
-      {
-        "schoolYear": 115,
-        "grade": 1,
-        "subject": "英語",
-        "publisher": "何嘉仁"
       }
     ]
   }
