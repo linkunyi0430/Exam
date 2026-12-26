@@ -22,7 +22,7 @@ DB.subjects.forEach(s=>{let o=document.createElement('option');o.value=o.textCon
 [...new Set(DB.exams.map(e=>e.schoolYear))].sort((a,b)=>b-a).forEach(y=>{let o=document.createElement('option');o.value=y;o.textContent=y+'學年度';$('year').append(o)});
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',render));render()}
 function render(){const q=$('schoolQ').value.trim(),g=$('grade').value;
-$('schools').innerHTML=DB.schools.filter(s=>!q||s.name.includes(q)).map(s=>`<div class="card"><h3>${s.name}</h3><p class="muted">${s.city} ${s.district}</p>${s.textbooks.filter(t=>!g||t.grade==g).map(t=>`<span class="tag">${t.schoolYear}學年度 ${t.grade}年級 ${t.subject}：${t.publisher}</span>`).join('')}<br><a class="btn alt" target="_blank" rel="noopener" href="${s.sourceUrl}">查看來源</a></div>`).join('')||'<div class="empty">目前沒有符合的學校資料，持續補齊中。</div>';
+$('schools').innerHTML=!q?'<div class="empty">請先輸入學校名稱搜尋，全國學校持續收錄中。</div>':DB.schools.filter(s=>s.name.includes(q)).map(s=>`<div class="card"><h3>${s.name}</h3><p class="muted">${s.city} ${s.district}</p>${s.textbooks.filter(t=>!g||t.grade==g).map(t=>`<span class="tag">${t.schoolYear}學年度 ${t.grade}年級 ${t.subject}：${t.publisher}</span>`).join('')}<br><a class="btn alt" target="_blank" rel="noopener" href="${s.sourceUrl}">查看來源</a></div>`).join('')||'<div class="empty">目前沒有符合的學校資料，持續補齊中。</div>';
 const f={publisher:$('publisher').value,subject:$('subject').value,grade:$('examGrade').value,schoolYear:$('year').value,semester:$('semester').value,examType:$('type').value};
 const list=DB.exams.filter(e=>e.status==='published'&&Object.entries(f).every(([k,v])=>!v||String(e[k])===String(v)));
 $('count').textContent='找到 '+list.length+' 份試卷';
