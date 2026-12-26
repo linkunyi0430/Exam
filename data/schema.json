@@ -20,6 +20,7 @@
     "printQuality": "checked/unchecked/poor",
     "licenseNote": "授權或來源說明",
     "updatedAt": "YYYY-MM-DD",
-    "status": "published/pending/archived"
+    "status": "published/pending/archived",
+    "curriculum": "課綱，如108課綱"
   }
 }
