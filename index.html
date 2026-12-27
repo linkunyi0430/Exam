@@ -232,8 +232,7 @@ function examCard(e){
  if(e.downloadUrl)buttons+=`<a class="btn" href="${esc(e.downloadUrl)}" download>⬇ 下載試卷</a>`;else if(e.directDownloadUrl)buttons+=`<a class="btn" target="_blank" rel="noopener" href="${esc(e.directDownloadUrl)}">⬇ 下載試卷</a>`;if(e.directAnswerUrl)buttons+=`<a class="btn alt" target="_blank" rel="noopener" href="${esc(e.directAnswerUrl)}">下載答案</a>`;
  if(!e.downloadUrl&&!e.directDownloadUrl&&e.directImageUrls&&e.directImageUrls.length)buttons+=`<button class="btn" onclick="downloadImages('${e.id}')">⬇ 下載試卷</button>`;if(e.answerUrl)buttons+=`<a class="btn alt" href="${esc(e.answerUrl)}" download>下載答案</a>`;
  if(e.sourceUrl){
-  const label=(e.downloadUrl||e.directDownloadUrl)?'原始出處':(e.sourceType==='民間彙整'?'前往原站下載':'前往學校官網下載');
-  buttons+=`<a class="btn ${e.downloadUrl?'ghost':'alt'}" target="_blank" rel="noopener" href="${esc(e.sourceUrl)}">${label}</a>`;
+  buttons+='';
  }
  const quality=e.printQuality==='checked'?'已檢查可清楚列印':'列印品質尚未逐份檢查';
  return `<article class="exam"><h3>${esc(e.title||'未命名試卷')}</h3>
