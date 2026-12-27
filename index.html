@@ -143,7 +143,7 @@ async function load(){
  const order=['國語','數學','英語','自然','社會','生活'];
  subjects.sort((a,b)=>(order.indexOf(a)+99)%99-(order.indexOf(b)+99)%99);
  buildChips('subjectChips',subjects.map(s=>[s,s]),'subject');
- buildChips('publisherChips',(DB.publishers||[]).map(p=>[p.name,p.name]),'publisher');
+ buildChips('publisherChips',[['康軒','康軒'],['南一','南一'],['翰林','翰林']],'publisher');
  document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{shown=PAGE;render()}));
  $('moreBtn').addEventListener('click',()=>{shown+=PAGE;renderExams()});
  $('clearFilters').addEventListener('click',clearFilters);$('examQ').addEventListener('input',()=>{shown=PAGE;renderExams()});
