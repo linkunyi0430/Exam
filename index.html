@@ -92,6 +92,7 @@ footer{padding:24px;text-align:center;color:var(--muted);font-size:14px}
 
  <section class="card" id="examCard">
   <h2>找考試卷</h2>
+  <label style="display:block;margin-bottom:12px">關鍵字搜尋<input id="examQ" type="search" placeholder="學校、科目、學年度，例如：安和 數學 114 期末" style="width:100%"></label>
   <div class="chiprow" id="gradeChips"><span class="lbl">年級</span></div>
   <div class="chiprow" id="subjectChips"><span class="lbl">科目</span></div>
   <div class="chiprow" id="publisherChips"><span class="lbl">出版社版本</span></div>
@@ -145,7 +146,7 @@ async function load(){
  buildChips('publisherChips',(DB.publishers||[]).map(p=>[p.name,p.name]),'publisher');
  document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{shown=PAGE;render()}));
  $('moreBtn').addEventListener('click',()=>{shown+=PAGE;renderExams()});
- $('clearFilters').addEventListener('click',clearFilters);
+ $('clearFilters').addEventListener('click',clearFilters);$('examQ').addEventListener('input',()=>{shown=PAGE;renderExams()});
  render();
 }
 function buildChips(id,items,key){
@@ -200,7 +201,7 @@ function renderSchools(){
  }).join('')||`<div class="empty">找不到「${esc(q)}」。試試只打校名關鍵字（例如「二橋」），或確認縣市名稱；資料持續補齊中。</div>`;
 }
 function filteredExams(){
- const kw=''.trim().split(/\s+/).filter(Boolean);
+ const kw=($('examQ')?$('examQ').value:'').trim().split(/\s+/).filter(Boolean);
  const f={publisher:state.publisher,subject:state.subject,grade:state.grade,
   schoolYear:$('year').value,semester:$('semester').value,examType:$('type').value};
  const list=DB.exams.filter(e=>
