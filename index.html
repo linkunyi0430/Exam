@@ -224,7 +224,7 @@ function examCard(e){
   e.curriculum?`<span class="tag gray">${esc(e.curriculum)}</span>`:'',
   e.hasAnswer?'<span class="tag">附答案</span>':'<span class="tag amber">未提供答案，請家長自行批改</span>'
  ].join('');
- let buttons='';if(e.downloadUrl||e.directDownloadUrl||(e.directImageUrls&&e.directImageUrls.length))buttons+=`<button class="btn alt" onclick="previewExam('${e.id}')">👁 預覽試卷</button>`;
+ let buttons='';if((e.downloadUrl||(e.directDownloadUrl&&!e.directDownloadUrl.includes('affairs.kh.edu.tw'))||(e.directImageUrls&&e.directImageUrls.length)))buttons+=`<button class="btn alt" onclick="previewExam('${e.id}')">👁 預覽試卷</button>`;
  if(e.downloadUrl)buttons+=`<a class="btn" href="${esc(e.downloadUrl)}" download>⬇ 下載試卷</a>`;else if(e.directDownloadUrl)buttons+=`<a class="btn" target="_blank" rel="noopener" href="${esc(e.directDownloadUrl)}">⬇ 下載試卷</a>`;if(e.directAnswerUrl)buttons+=`<a class="btn alt" target="_blank" rel="noopener" href="${esc(e.directAnswerUrl)}">下載答案</a>`;
  if(!e.downloadUrl&&!e.directDownloadUrl&&e.directImageUrls&&e.directImageUrls.length)buttons+=`<button class="btn" onclick="downloadImages('${e.id}')">⬇ 下載試卷</button>`;if(e.answerUrl)buttons+=`<a class="btn alt" href="${esc(e.answerUrl)}" download>下載答案</a>`;
  if(e.sourceUrl){
