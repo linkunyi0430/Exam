@@ -179,7 +179,7 @@ function applyBook(publisher,subject,grade){
  $('examCard').scrollIntoView({behavior:'smooth'});
 }
 function searchSchoolExams(name){
- clearFilters();''=name.replace(/^(市立|縣立|私立|國立)/,'');
+ clearFilters();if($('examQ'))$('examQ').value=name.replace(/^(市立|縣立|私立|國立)/,'');
  shown=PAGE;renderExams();$('examCard').scrollIntoView({behavior:'smooth'});
 }
 function render(){renderSchools();renderExams()}
