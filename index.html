@@ -168,14 +168,14 @@ function setChip(key,value){
  $(id).querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.value===String(value))));
 }
 function clearFilters(){
- ''='';$('year').value='';$('semester').value='';$('type').value='';
+ if($('examQ'))$('examQ').value='';$('year').value='';$('semester').value='';$('type').value='';
  $('onlyAnswer').checked=false;$('onlyDirect').checked=false;
  setChip('grade','');setChip('subject','');setChip('publisher','');
  shown=PAGE;renderExams();
 }
 function applyBook(publisher,subject,grade){
  setChip('publisher',publisher);setChip('subject',subject);setChip('grade',String(grade));
- ''='';shown=PAGE;renderExams();
+ if($('examQ'))$('examQ').value='';shown=PAGE;renderExams();
  $('examCard').scrollIntoView({behavior:'smooth'});
 }
 function searchSchoolExams(name){
