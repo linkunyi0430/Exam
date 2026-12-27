@@ -1,32 +1,259 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>國小考試卷資料庫</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#f6f7f9;color:#1c2430}header{background:#14532d;color:#fff;padding:28px 18px}main{max-width:1080px;margin:auto;padding:18px}.card{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 12px #0001}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}label{font-size:14px;color:#52606d}select,input{width:100%;padding:11px;border:1px solid #ccd3da;border-radius:10px;margin-top:5px;font-size:16px}.tag{display:inline-block;background:#e8f5e9;color:#14532d;padding:3px 9px;border-radius:99px;margin:2px;font-size:13px}.btn{display:inline-block;background:#14532d;color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;margin:6px 6px 0 0}.btn.alt{background:#fff;color:#14532d;border:1px solid #14532d}.muted{color:#687482}.empty{text-align:center;padding:36px;color:#687482}footer{padding:24px;text-align:center;color:#687482;font-size:14px}</style></head><body>
-<header><h1>國小考試卷資料庫</h1><p>收錄全國國小學校與考試卷。現行課綱：108課綱（十二年國民基本教育課程綱要）。</p></header><main>
-<section class="card"><h2>怎麼搜尋</h2><p>本資料庫收集全國各縣市國小。搜尋方式：先輸入學校名稱（例如「二橋國小」），確認孩子年級與科目使用的出版社版本；再到下方依出版社、科目、年級、學年度、學期與考試別篩選試卷，下載練習。試卷會標注課綱、年份與是否有答案。</p><p><span class="tag">現行課綱：108課綱</span><span class="tag">十二年國民基本教育課程綱要</span><span class="tag">115學年度</span></p></section><section class="card"><h2>查學校教科書版本（全國）</h2><div class="grid"><label>搜尋學校<input id="schoolQ" placeholder="例如：二橋國小"></label><label>年級<select id="grade"><option value="">全部年級</option></select></label></div><div id="schools"></div></section>
-<section class="card"><h2>找考試卷</h2><div class="grid"><label>關鍵字搜尋<input id="examQ" placeholder="例如：二橋 數學 114 期末"></label>
-<label>出版社<select id="publisher"><option value="">全部出版社</option></select></label>
-<label>科目<select id="subject"><option value="">全部科目</option></select></label>
-<label>年級<select id="examGrade"><option value="">全部年級</option></select></label>
-<label>學年度<select id="year"><option value="">全部學年度</option></select></label>
-<label>學期<select id="semester"><option value="">全部</option><option>上學期</option><option>下學期</option></select></label>
-<label>考試別<select id="type"><option value="">全部</option><option>期中考</option><option>期末考</option><option>第一次段考</option><option>第二次段考</option><option>第三次段考</option></select></label>
-</div><p id="count" class="muted"></p><div id="exams"></div></section>
-<section class="card"><h2>使用說明</h2><p>每份試卷會標示年份、出版社、科目、是否有答案與列印品質。沒有答案者會標示「未提供答案，請家長自行批改」。下載後建議以 A4、實際大小列印，先檢查是否切邊或模糊。</p><p class="muted" id="notice"></p></section>
-</main><footer>資料持續更新中，實際版本以學校公告為準。</footer>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>國小考試卷資料庫｜找試卷、查版本、下載列印</title>
+<meta name="description" content="全國國小教科書版本查詢與近10年段考試卷索引，依出版社、科目、年級、學年度篩選，附答案標示與下載列印提示。現行課綱：108課綱。">
+<style>
+*{box-sizing:border-box}
+:root{--green:#14532d;--green2:#1b7a43;--bg:#f4f6f4;--ink:#1c2430;--muted:#5b6b7a;--line:#d7dee5;--chip:#e8f5e9;--warn:#fff7e6}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55}
+header{background:linear-gradient(160deg,#0f4023,var(--green));color:#fff;padding:26px 18px 22px}
+.wrap{max-width:1080px;margin:auto}
+h1{margin:0 0 6px;font-size:30px;letter-spacing:.02em}
+header p{margin:0;opacity:.92}
+main{max-width:1080px;margin:auto;padding:14px 14px 30px}
+.card{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 12px #00000014}
+h2{margin:0 0 10px;font-size:22px}
+h3{margin:0 0 8px;font-size:19px;line-height:1.4}
+.muted{color:var(--muted);font-size:15px}
+.tag{display:inline-block;background:var(--chip);color:var(--green);padding:3px 10px;border-radius:99px;margin:2px 2px 2px 0;font-size:14px;font-weight:600}
+.tag.gray{background:#eef2f5;color:#41505e}
+.tag.amber{background:var(--warn);color:#8a5a00}
+.bigsearch{display:flex;gap:10px;margin-top:12px}
+.bigsearch input{flex:1;min-width:0;padding:15px 16px;font-size:19px;border:2px solid #fff;border-radius:14px}
+.bigsearch button{flex:0 0 auto;padding:0 22px;font-size:18px;font-weight:700;border:0;border-radius:14px;background:#ffb300;color:#3a2a00;cursor:pointer;min-height:56px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.step{background:#ffffff22;border-radius:12px;padding:10px 12px;font-size:15px}
+.step b{display:block;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{font-size:15px;color:var(--muted);font-weight:600}
+select,input[type=search]{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;margin-top:5px;font-size:17px;background:#fff;color:var(--ink);min-height:50px}
+.chiprow{margin:8px 0 2px}
+.chiprow .lbl{display:block;font-size:15px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:10px 16px;margin:0 6px 8px 0;font-size:16px;cursor:pointer;min-height:46px}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
+.check{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink);cursor:pointer;padding:8px 0}
+.check input{width:22px;height:22px;accent-color:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--green2);color:#fff;text-decoration:none;padding:13px 20px;border-radius:12px;margin:8px 8px 0 0;font-size:17px;font-weight:700;min-height:52px;border:1.5px solid var(--green2);cursor:pointer}
+.btn.alt{background:#fff;color:var(--green);border-color:var(--green)}
+.btn.ghost{background:#fff;color:var(--muted);border-color:var(--line);font-weight:600}
+.btn:active{transform:scale(.98)}
+#count{font-size:17px;font-weight:700;color:var(--green);margin:14px 0 4px}
+.exam{border:1.5px solid #e3eae4;border-radius:14px;padding:16px;margin:12px 0;background:#fff}
+.exam .meta{margin:6px 0 2px}
+.exam .src{color:var(--muted);font-size:15px;margin:6px 0 0}
+.print-hint{color:var(--muted);font-size:14px;margin:8px 0 0}
+.empty{text-align:center;padding:30px 16px;color:var(--muted)}
+.empty .btn{margin-top:12px}
+#moreWrap{text-align:center;margin:18px 0 6px}
+#moreBtn{min-width:min(420px,100%)}
+.school{border:1.5px solid #e3eae4;border-radius:14px;padding:16px;margin:12px 0}
+.booktag{appearance:none;border:1.5px solid #bfe0c9;background:var(--chip);color:var(--green);border-radius:99px;padding:9px 14px;margin:0 6px 8px 0;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.booktag:hover{background:#d3ecd9}
+footer{padding:24px;text-align:center;color:var(--muted);font-size:14px}
+.loading{text-align:center;padding:40px;color:var(--muted);font-size:18px}
+@media(max-width:640px){
+ body{font-size:16px}
+ h1{font-size:26px}
+ .steps{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr 1fr}
+ .card{padding:15px}
+ .btn{width:100%;margin-right:0}
+ .exam .btn.alt{width:100%}
+ .bigsearch button{padding:0 16px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1>國小考試卷資料庫</h1>
+  <p>全國國小教科書版本＋近10年段考試卷，找卷、下載、列印一次完成。現行課綱：108課綱（十二年國民基本教育課程綱要）・115學年度</p>
+  <div class="bigsearch">
+   <input id="examQ" type="search" placeholder="輸入關鍵字找試卷：學校、科目、學年度…" aria-label="關鍵字搜尋試卷">
+   <button id="goSearch" type="button">找試卷</button>
+  </div>
+  <div class="steps">
+   <div class="step"><b>① 查學校版本</b>輸入學校名稱，確認孩子年級與科目用哪一版</div>
+   <div class="step"><b>② 篩選試卷</b>依出版社、科目、年級、學年度挑卷</div>
+   <div class="step"><b>③ 下載列印</b>A4、實際大小列印，先檢查是否切邊</div>
+  </div>
+ </div>
+</header>
+<main>
+ <section class="card" id="schoolCard">
+  <h2>查學校教科書版本（全國）</h2>
+  <div class="grid">
+   <label>搜尋學校<input id="schoolQ" type="search" placeholder="例如：二橋國小"></label>
+   <label>年級<select id="grade"><option value="">全部年級</option></select></label>
+  </div>
+  <div id="schools"><div class="empty">請先輸入學校名稱搜尋，已收錄全國2,653所國小。</div></div>
+ </section>
+
+ <section class="card" id="examCard">
+  <h2>找考試卷</h2>
+  <div class="chiprow" id="gradeChips"><span class="lbl">年級</span></div>
+  <div class="chiprow" id="subjectChips"><span class="lbl">科目</span></div>
+  <div class="chiprow" id="publisherChips"><span class="lbl">出版社版本</span></div>
+  <div class="grid">
+   <label>學年度<select id="year"><option value="">全部學年度</option></select></label>
+   <label>學期<select id="semester"><option value="">全部</option><option>上學期</option><option>下學期</option></select></label>
+   <label>考試別<select id="type"><option value="">全部</option><option>期中考</option><option>期末考</option><option>段考</option><option>第一次段考</option><option>第二次段考</option><option>第三次段考</option><option>畢業考</option></select></label>
+   <label>排序<select id="sort"><option value="new">學年度：新到舊</option><option value="old">學年度：舊到新</option></select></label>
+  </div>
+  <div class="toolbar">
+   <label class="check"><input type="checkbox" id="onlyAnswer"> 只看附答案</label>
+   <label class="check"><input type="checkbox" id="onlyDirect"> 只看本站可直接下載</label>
+   <button class="btn ghost" id="clearFilters" type="button">清除全部篩選</button>
+  </div>
+  <p id="count" aria-live="polite"></p>
+  <div id="exams"><div class="loading">試卷載入中…</div></div>
+  <div id="moreWrap" hidden><button class="btn alt" id="moreBtn" type="button">載入更多試卷</button></div>
+ </section>
+
+ <section class="card">
+  <h2>下載與列印說明</h2>
+  <p>本站可直接下載的試卷會顯示「下載試卷」；答案分開的會另有「下載答案」。民間彙整來源顯示「前往原站下載」，連回原出處取得檔案。每份試卷都標示學年度、學期、考試別、年級、科目、出版社與來源；沒有答案者標示「未提供答案，請家長自行批改」。</p>
+  <p>列印建議：A4 紙、選「實際大小／100%」，先印一頁檢查是否切邊或模糊，再印整份。</p>
+  <p class="muted" id="notice"></p>
+ </section>
+</main>
+<footer>資料持續更新中，實際教科書版本以學校公告為準。</footer>
 <script>
-const $=id=>document.getElementById(id);let DB={};
-async function load(){const names=['meta','publishers','subjects','schools','exams','schools-roster-115','textbooks-115-north-1','textbooks-115-north-2','textbooks-115-north-3','textbooks-115-central-1','textbooks-115-central-2','textbooks-115-central-3','textbooks-115-central-4','textbooks-115-central-5','textbooks-115-islands-1','textbooks-115-south-1','textbooks-115-supplement-1','textbooks-115-south-2','textbooks-115-south-3','textbooks-115-east-1','textbooks-115-east-2','textbooks-115-east-3'];for(const n of names)DB[n]=await fetch('data/'+n+'.json').then(r=>r.json());DB.roster=DB['schools-roster-115'];DB.textbooks=names.filter(n=>n.startsWith('textbooks-')).flatMap(n=>DB[n]);
-$('notice').textContent=DB.meta.notice;
-for(let i=1;i<=6;i++){for(const id of['grade','examGrade']){let o=document.createElement('option');o.value=i;o.textContent=i+'年級';$(id).append(o)}}
-DB.publishers.forEach(p=>{let o=document.createElement('option');o.value=o.textContent=p.name;$('publisher').append(o)});
-DB.subjects.forEach(s=>{let o=document.createElement('option');o.value=o.textContent=s;$('subject').append(o)});
-[...new Set(DB.exams.map(e=>e.schoolYear))].sort((a,b)=>b-a).forEach(y=>{let o=document.createElement('option');o.value=y;o.textContent=y+'學年度';$('year').append(o)});
-document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',render));render()}
-function render(){const q=$('schoolQ').value.trim(),g=$('grade').value;
-const rosterHits=!q?[]:DB.roster.filter(s=>s.name.includes(q)||s.city.includes(q)).slice(0,30);
-$('schools').innerHTML=!q?'<div class="empty">請先輸入學校名稱搜尋，已收錄全國2,653所國小。</div>':rosterHits.map(s=>{const detail=DB.schools.find(d=>s.name.includes(d.name.replace(/^.*?(?=[^市縣區鄉鎮里]+國小)/,''))||d.name.includes(s.name.replace(/^(市立|縣立|私立|國立)/,'')));const north=(DB.textbooks||[]).filter(t=>t.schoolCode===s.schoolCode&&(!g||t.grade==g));const books=north.length?north:(detail?detail.textbooks.filter(t=>!g||t.grade==g):[]);return `<div class="card"><h3>${s.name}</h3><p class="muted">${s.city} ${s.district}｜${s.address}</p>${books.length?books.map(t=>`<span class="tag">${t.schoolYear}學年度 ${t.grade}年級 ${t.subject}：${t.publisher}</span>`).join(''):'<span class="tag">教科書版本補齊中</span>'}<br>${s.website?`<a class="btn alt" target="_blank" rel="noopener" href="${s.website}">學校網站</a>`:''}</div>`}).join('')||'<div class="empty">目前沒有符合的學校資料，持續補齊中。</div>';
-const f={publisher:$('publisher').value,subject:$('subject').value,grade:$('examGrade').value,schoolYear:$('year').value,semester:$('semester').value,examType:$('type').value};
-const kw=$('examQ').value.trim().split(/\s+/).filter(Boolean);const list=DB.exams.filter(e=>e.status==='published'&&Object.entries(f).every(([k,v])=>!v||String(e[k])===String(v))&&kw.every(w=>JSON.stringify(e).includes(w)));
-$('count').textContent='找到 '+list.length+' 份試卷';
-$('exams').innerHTML=list.map(e=>`<article class="card"><h3>${e.title}</h3><span class="tag">${e.schoolYear}學年度</span><span class="tag">${e.semester}</span><span class="tag">${e.examType}</span><span class="tag">${e.grade}年級</span><span class="tag">${e.subject}</span><span class="tag">${e.publisher}</span><p>${e.school||''} ${e.unitRange?'｜範圍：'+e.unitRange:''}</p><p class="muted">${e.hasAnswer?'附答案':'未提供答案，請家長自行批改'}｜來源：${e.sourceName||'學校官網'}（${e.sourceType||'官網公開'}）｜列印品質：${e.printQuality==='checked'?'已檢查可清楚列印':'尚未檢查'}｜更新：${e.updatedAt}</p>${e.downloadUrl?`<a class="btn" href="${e.downloadUrl}">下載試卷</a>`:''}${e.answerUrl?`<a class="btn alt" href="${e.answerUrl}">下載答案</a>`:''}${e.sourceUrl?`<a class="btn alt" target="_blank" rel="noopener" href="${e.sourceUrl}">原始出處</a>`:''}</article>`).join('')||'<div class="empty">這個分類目前還沒有上架試卷，資料收集與檢查後會陸續加入。</div>'}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DB={},shown=30;
+const PAGE=30;
+const state={grade:'',subject:'',publisher:''};
+
+async function load(){
+ const names=['meta','publishers','subjects','schools','exams','schools-roster-115','textbooks-115-north-1','textbooks-115-north-2','textbooks-115-north-3','textbooks-115-central-1','textbooks-115-central-2','textbooks-115-central-3','textbooks-115-central-4','textbooks-115-central-5','textbooks-115-islands-1','textbooks-115-south-1','textbooks-115-supplement-1','textbooks-115-south-2','textbooks-115-south-3','textbooks-115-east-1','textbooks-115-east-2','textbooks-115-east-3'];
+ const data=await Promise.all(names.map(n=>fetch('data/'+n+'.json').then(r=>r.json()).catch(()=>null)));
+ names.forEach((n,i)=>DB[n]=data[i]);
+ DB.roster=DB['schools-roster-115']||[];
+ DB.textbooks=names.filter(n=>n.startsWith('textbooks-')).flatMap(n=>DB[n]||[]);
+ DB.exams=(DB.exams||[]).filter(e=>e.status==='published');
+ $('notice').textContent=(DB.meta&&DB.meta.notice)||'';
+ for(let i=1;i<=6;i++){const o=document.createElement('option');o.value=i;o.textContent=i+'年級';$('grade').append(o)}
+ [...new Set(DB.exams.map(e=>e.schoolYear).filter(Boolean))].sort((a,b)=>b-a).forEach(y=>{
+  const o=document.createElement('option');o.value=y;o.textContent=y+'學年度';$('year').append(o)});
+ buildChips('gradeChips',[1,2,3,4,5,6].map(i=>[String(i),i+'年級']),'grade');
+ const subjects=[...new Set(DB.exams.map(e=>e.subject).filter(s=>s&&!s.startsWith('未標示')))];
+ const order=['國語','數學','英語','自然','社會','生活'];
+ subjects.sort((a,b)=>(order.indexOf(a)+99)%99-(order.indexOf(b)+99)%99);
+ buildChips('subjectChips',subjects.map(s=>[s,s]),'subject');
+ buildChips('publisherChips',(DB.publishers||[]).map(p=>[p.name,p.name]),'publisher');
+ document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{shown=PAGE;render()}));
+ $('goSearch').addEventListener('click',()=>{shown=PAGE;render();$('examCard').scrollIntoView({behavior:'smooth'})});
+ $('examQ').addEventListener('keydown',e=>{if(e.key==='Enter')$('goSearch').click()});
+ $('moreBtn').addEventListener('click',()=>{shown+=PAGE;renderExams()});
+ $('clearFilters').addEventListener('click',clearFilters);
+ render();
+}
+function buildChips(id,items,key){
+ const box=$(id);
+ const all=document.createElement('button');all.type='button';all.className='chip';all.textContent='全部';
+ all.dataset.value='';all.setAttribute('aria-pressed','true');box.append(all);
+ items.forEach(([v,label])=>{
+  const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=label;
+  b.dataset.value=v;b.setAttribute('aria-pressed','false');box.append(b)});
+ box.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
+  state[key]=b.dataset.value;
+  box.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  shown=PAGE;renderExams();
+ }));
+}
+function setChip(key,value){
+ state[key]=value;
+ const id={grade:'gradeChips',subject:'subjectChips',publisher:'publisherChips'}[key];
+ $(id).querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.value===String(value))));
+}
+function clearFilters(){
+ $('examQ').value='';$('year').value='';$('semester').value='';$('type').value='';
+ $('onlyAnswer').checked=false;$('onlyDirect').checked=false;
+ setChip('grade','');setChip('subject','');setChip('publisher','');
+ shown=PAGE;renderExams();
+}
+function applyBook(publisher,subject,grade){
+ setChip('publisher',publisher);setChip('subject',subject);setChip('grade',String(grade));
+ $('examQ').value='';shown=PAGE;renderExams();
+ $('examCard').scrollIntoView({behavior:'smooth'});
+}
+function searchSchoolExams(name){
+ clearFilters();$('examQ').value=name.replace(/^(市立|縣立|私立|國立)/,'');
+ shown=PAGE;renderExams();$('examCard').scrollIntoView({behavior:'smooth'});
+}
+function render(){renderSchools();renderExams()}
+function renderSchools(){
+ const q=$('schoolQ').value.trim(),g=$('grade').value;
+ if(!q){$('schools').innerHTML='<div class="empty">請先輸入學校名稱搜尋，已收錄全國2,653所國小。<br>例如輸入「二橋國小」，就能看到各年級科目用的版本，點版本標籤直接找同版本試卷。</div>';return}
+ const hits=DB.roster.filter(s=>s.name.includes(q)||s.city.includes(q)).slice(0,20);
+ $('schools').innerHTML=hits.map(s=>{
+  const books=DB.textbooks.filter(t=>t.schoolCode===s.schoolCode&&(!g||t.grade==g))
+   .sort((a,b)=>a.grade-b.grade||a.subject.localeCompare(b.subject,'zh-Hant'));
+  const bookHtml=books.length
+   ? '<p class="muted" style="margin:4px 0 8px">點版本標籤，用這個版本找試卷：</p>'+books.map(t=>
+     `<button type="button" class="booktag" onclick="applyBook('${esc(t.publisher)}','${esc(t.subject)}',${t.grade})">${t.grade}年級 ${esc(t.subject)}：${esc(t.publisher)}</button>`).join('')
+   : '<span class="tag gray">教科書版本補齊中</span>';
+  return `<div class="school"><h3>${esc(s.name)}</h3>
+   <p class="muted">${esc(s.city)} ${esc(s.district)}｜${esc(s.address||'')}</p>${bookHtml}<br>
+   <button type="button" class="btn alt" onclick="searchSchoolExams('${esc(s.name)}')">找這間學校的試卷</button>
+   ${s.website?`<a class="btn ghost" target="_blank" rel="noopener" href="${esc(s.website)}">學校網站</a>`:''}</div>`;
+ }).join('')||`<div class="empty">找不到「${esc(q)}」。試試只打校名關鍵字（例如「二橋」），或確認縣市名稱；資料持續補齊中。</div>`;
+}
+function filteredExams(){
+ const kw=$('examQ').value.trim().split(/\s+/).filter(Boolean);
+ const f={publisher:state.publisher,subject:state.subject,grade:state.grade,
+  schoolYear:$('year').value,semester:$('semester').value,examType:$('type').value};
+ const list=DB.exams.filter(e=>
+  Object.entries(f).every(([k,v])=>!v||String(e[k])===String(v))&&
+  (!$('onlyAnswer').checked||e.hasAnswer)&&
+  (!$('onlyDirect').checked||e.downloadUrl)&&
+  kw.every(w=>[e.title,e.school,e.city,e.subject,e.publisher,e.examType,e.semester,e.schoolYear,e.grade,e.sourceName].join(' ').includes(w)));
+ const dir=$('sort').value==='old'?1:-1;
+ list.sort((a,b)=>dir*((a.schoolYear||0)-(b.schoolYear||0))||String(a.school||'').localeCompare(String(b.school||''),'zh-Hant'));
+ return list;
+}
+function examCard(e){
+ const tags=[
+  e.schoolYear?`<span class="tag">${e.schoolYear}學年度</span>`:'',
+  e.semester?`<span class="tag">${esc(e.semester)}</span>`:'',
+  e.examType?`<span class="tag">${esc(e.examType)}</span>`:'',
+  e.grade?`<span class="tag">${e.grade}年級</span>`:'<span class="tag gray">年級未標示</span>',
+  e.subject?`<span class="tag">${esc(e.subject)}</span>`:'',
+  e.publisher?`<span class="tag">${esc(e.publisher)}版</span>`:'<span class="tag gray">出版社未標示</span>',
+  e.curriculum?`<span class="tag gray">${esc(e.curriculum)}</span>`:'',
+  e.hasAnswer?'<span class="tag">附答案</span>':'<span class="tag amber">未提供答案，請家長自行批改</span>'
+ ].join('');
+ let buttons='';
+ if(e.downloadUrl)buttons+=`<a class="btn" href="${esc(e.downloadUrl)}" download>⬇ 下載試卷</a>`;
+ if(e.answerUrl)buttons+=`<a class="btn alt" href="${esc(e.answerUrl)}" download>下載答案</a>`;
+ if(e.sourceUrl){
+  const label=e.downloadUrl?'原始出處':(e.sourceType==='民間彙整'?'前往原站下載':'前往學校官網下載');
+  buttons+=`<a class="btn ${e.downloadUrl?'ghost':'alt'}" target="_blank" rel="noopener" href="${esc(e.sourceUrl)}">${label}</a>`;
+ }
+ const quality=e.printQuality==='checked'?'已檢查可清楚列印':'列印品質尚未逐份檢查';
+ return `<article class="exam"><h3>${esc(e.title||'未命名試卷')}</h3>
+  <div class="meta">${tags}</div>
+  <p class="src">${esc(e.city||'')} ${esc(e.school||'')}${e.unitRange?'｜範圍：'+esc(e.unitRange):''}<br>
+  來源：${esc(e.sourceName||'學校官網')}（${esc(e.sourceType||'官網公開')}）｜${quality}${e.pages?'｜'+e.pages+'頁':''}</p>
+  ${buttons}
+  <p class="print-hint">列印提示：A4、實際大小（100%），先印一頁檢查切邊與清晰度。</p></article>`;
+}
+function renderExams(){
+ const list=filteredExams();
+ $('count').textContent=list.length?`找到 ${list.length} 份試卷（顯示前 ${Math.min(shown,list.length)} 份）`:'';
+ $('exams').innerHTML=list.length?list.slice(0,shown).map(examCard).join('')
+  :`<div class="empty"><b>這個條件目前沒有試卷。</b><br>
+    試試：拿掉關鍵字、改選「全部學年度」、或只留年級＋科目＋出版社找同版本試卷（同版本學校的卷子可以互用）。<br>
+    <button type="button" class="btn" onclick="clearFilters()">清除全部篩選</button></div>`;
+ $('moreWrap').hidden=shown>=list.length;
+ if(shown<list.length)$('moreBtn').textContent=`載入更多試卷（還有 ${list.length-shown} 份）`;
+}
 load();
-</script></body></html>
+</script>
+</body>
+</html>
