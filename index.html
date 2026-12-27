@@ -230,7 +230,7 @@ function examCard(e){
  ].join('');
  let buttons='';
  if(e.downloadUrl)buttons+=`<a class="btn" href="${esc(e.downloadUrl)}" download>⬇ 下載試卷</a>`;else if(e.directDownloadUrl)buttons+=`<a class="btn" target="_blank" rel="noopener" href="${esc(e.directDownloadUrl)}">⬇ 下載試卷</a>`;if(e.directAnswerUrl)buttons+=`<a class="btn alt" target="_blank" rel="noopener" href="${esc(e.directAnswerUrl)}">下載答案</a>`;
- if(e.answerUrl)buttons+=`<a class="btn alt" href="${esc(e.answerUrl)}" download>下載答案</a>`;
+ if(!e.downloadUrl&&!e.directDownloadUrl&&e.directImageUrls&&e.directImageUrls.length)buttons+=`<button class="btn" onclick="printImages('${e.id}')">⬇ 查看並列印試卷</button>`;if(e.answerUrl)buttons+=`<a class="btn alt" href="${esc(e.answerUrl)}" download>下載答案</a>`;
  if(e.sourceUrl){
   const label=(e.downloadUrl||e.directDownloadUrl)?'原始出處':(e.sourceType==='民間彙整'?'前往原站下載':'前往學校官網下載');
   buttons+=`<a class="btn ${e.downloadUrl?'ghost':'alt'}" target="_blank" rel="noopener" href="${esc(e.sourceUrl)}">${label}</a>`;
@@ -253,7 +253,7 @@ function renderExams(){
  $('moreWrap').hidden=shown>=list.length;
  if(shown<list.length)$('moreBtn').textContent=`載入更多試卷（還有 ${list.length-shown} 份）`;
 }
-load();
+function printImages(id){const e=DB.exams.find(x=>x.id===id);if(!e)return;const w=window.open('','_blank');w.document.write('<title>'+e.title+'</title><style>body{margin:0}img{width:100%;display:block;page-break-after:always}@media print{button{display:none}}</style><button onclick="window.print()" style="font-size:20px;padding:14px 28px;margin:12px">列印試卷</button>'+e.directImageUrls.map(u=>'<img src="'+u+'">').join(''));w.document.close()}load();
 </script>
 </body>
 </html>
