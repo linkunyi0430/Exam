@@ -93,6 +93,7 @@ footer{padding:24px;text-align:center;color:var(--muted);font-size:14px}
  <section class="card" id="examCard">
   <h2>找考試卷</h2>
   <label style="display:block;margin-bottom:12px">關鍵字搜尋<input id="examQ" type="search" placeholder="學校、科目、學年度，例如：安和 數學 114 期末" style="width:100%"></label>
+  <div class="chiprow" id="regionChips"><span class="lbl">地區</span></div>
   <div class="chiprow" id="gradeChips"><span class="lbl">年級</span></div>
   <div class="chiprow" id="subjectChips"><span class="lbl">科目</span></div>
   <div class="chiprow" id="publisherChips"><span class="lbl">出版社版本</span></div>
@@ -125,7 +126,9 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let DB={},shown=30;
 const PAGE=30;
-const state={grade:'',subject:'',publisher:''};
+const state={grade:'',subject:'',publisher:'',region:''};
+const REGIONS={'北部':['臺北市','台北市','新北市','基隆市','桃園市','新竹市','新竹縣','宜蘭縣'],'中部':['苗栗縣','臺中市','台中市','彰化縣','南投縣','雲林縣'],'南部':['嘉義市','嘉義縣','臺南市','台南市','高雄市','屏東縣','澎湖縣'],'東部':['花蓮縣','臺東縣','台東縣']};
+const regionOf=e=>Object.keys(REGIONS).find(r=>REGIONS[r].includes(e.city||e.county))||'其他';
 
 async function load(){
  const names=['meta','publishers','subjects','schools','exams','schools-roster-115','textbooks-115-north-1','textbooks-115-north-2','textbooks-115-north-3','textbooks-115-central-1','textbooks-115-central-2','textbooks-115-central-3','textbooks-115-central-4','textbooks-115-central-5','textbooks-115-islands-1','textbooks-115-south-1','textbooks-115-supplement-1','textbooks-115-south-2','textbooks-115-south-3','textbooks-115-east-1','textbooks-115-east-2','textbooks-115-east-3'];
@@ -138,6 +141,7 @@ async function load(){
  for(let i=1;i<=6;i++){const o=document.createElement('option');o.value=i;o.textContent=i+'年級';$('grade').append(o)}
  [...new Set(DB.exams.map(e=>e.schoolYear).filter(Boolean))].sort((a,b)=>b-a).forEach(y=>{
   const o=document.createElement('option');o.value=y;o.textContent=y+'學年度';$('year').append(o)});
+ buildChips('regionChips',[['北部','北部學校'],['中部','中部學校'],['南部','南部學校'],['東部','東部學校']],'region');
  buildChips('gradeChips',[1,2,3,4,5,6].map(i=>[String(i),i+'年級']),'grade');
  const subjects=[...new Set(DB.exams.map(e=>e.subject).filter(s=>s&&!s.startsWith('未標示')))];
  const order=['國語','數學','英語','自然','社會','生活'];
@@ -164,13 +168,13 @@ function buildChips(id,items,key){
 }
 function setChip(key,value){
  state[key]=value;
- const id={grade:'gradeChips',subject:'subjectChips',publisher:'publisherChips'}[key];
+ const id={grade:'gradeChips',subject:'subjectChips',publisher:'publisherChips',region:'regionChips'}[key];
  $(id).querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.value===String(value))));
 }
 function clearFilters(){
  if($('examQ'))$('examQ').value='';$('year').value='';$('semester').value='';$('type').value='';
  $('onlyAnswer').checked=false;$('onlyDirect').checked=false;
- setChip('grade','');setChip('subject','');setChip('publisher','');
+ setChip('grade','');setChip('subject','');setChip('publisher','');setChip('region','');
  shown=PAGE;renderExams();
 }
 function applyBook(publisher,subject,grade){
@@ -204,13 +208,13 @@ function filteredExams(){
  const kw=($('examQ')?$('examQ').value:'').trim().split(/\s+/).filter(Boolean);
  const f={publisher:state.publisher,subject:state.subject,grade:state.grade,
   schoolYear:$('year').value,semester:$('semester').value,examType:$('type').value};
- const list=DB.exams.filter(e=>
+ const list=DB.exams.filter(e=>(!state.region||regionOf(e)===state.region)&&
   Object.entries(f).every(([k,v])=>!v||String(e[k])===String(v))&&
   (!$('onlyAnswer').checked||e.hasAnswer)&&
   (!$('onlyDirect').checked||e.downloadUrl||e.directDownloadUrl)&&
   kw.every(w=>[e.title,e.school,e.city,e.subject,e.publisher,e.examType,e.semester,e.schoolYear,e.grade,e.sourceName].join(' ').includes(w)));
  const dir=$('sort').value==='old'?1:-1;
- list.sort((a,b)=>dir*((a.schoolYear||0)-(b.schoolYear||0))||String(a.school||'').localeCompare(String(b.school||''),'zh-Hant'));
+ const rorder={'北部':0,'中部':1,'南部':2,'東部':3,'其他':4};list.sort((a,b)=>(rorder[regionOf(a)]-rorder[regionOf(b)])||dir*((a.schoolYear||0)-(b.schoolYear||0))||String(a.school||'').localeCompare(String(b.school||''),'zh-Hant'));
  return list;
 }
 function examCard(e){
