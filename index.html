@@ -214,7 +214,7 @@ function filteredExams(){
   (!$('onlyDirect').checked||e.downloadUrl||e.directDownloadUrl)&&
   kw.every(w=>[e.title,e.school,e.city,e.subject,e.publisher,e.examType,e.semester,e.schoolYear,e.grade,e.sourceName].join(' ').includes(w)));
  const dir=$('sort').value==='old'?1:-1;
- const rorder={'北部':0,'中部':1,'南部':2,'東部':3,'其他':4};list.sort((a,b)=>(rorder[regionOf(a)]-rorder[regionOf(b)])||dir*((a.schoolYear||0)-(b.schoolYear||0))||String(a.school||'').localeCompare(String(b.school||''),'zh-Hant'));
+ const rorder={'北部':0,'中部':1,'南部':2,'東部':3,'其他':4};const corder={'臺北市':0,'台北市':0,'新北市':1,'桃園市':2,'新竹市':3,'新竹縣':4,'宜蘭縣':5,'基隆市':6};const ckey=e=>corder[e.city||e.county]??50;list.sort((a,b)=>(rorder[regionOf(a)]-rorder[regionOf(b)])||(ckey(a)-ckey(b))||dir*((a.schoolYear||0)-(b.schoolYear||0))||String(a.school||'').localeCompare(String(b.school||''),'zh-Hant'));
  return list;
 }
 function examCard(e){
