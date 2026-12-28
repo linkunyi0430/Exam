@@ -224,7 +224,7 @@ function examCard(e){
   e.examType?`<span class="tag">${esc(e.examType)}</span>`:'',
   e.grade?`<span class="tag">${e.grade}年級</span>`:'<span class="tag gray">年級未標示</span>',
   e.subject?`<span class="tag">${esc(e.subject)}</span>`:'',
-  e.publisher?`<span class="tag">${esc(e.publisher)}版</span>`:'<span class="tag gray">出版社未標示</span>',
+  e.publisher?`<span class="tag">${esc(e.publisher)}版${e.publisherInferred?'（推定）':''}</span>`:'<span class="tag gray">出版社未標示</span>',
   e.curriculum?`<span class="tag gray">${esc(e.curriculum)}</span>`:'',
   e.hasAnswer?'<span class="tag">附答案</span>':'<span class="tag amber">未提供答案，請家長自行批改</span>'
  ].join('');
