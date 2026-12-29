@@ -132,7 +132,7 @@ const regionOf=e=>Object.keys(REGIONS).find(r=>REGIONS[r].includes(e.city||e.cou
 
 async function load(){
  const names=['meta','publishers','subjects','schools','exams','schools-roster-115','textbooks-115-north-1','textbooks-115-north-2','textbooks-115-north-3','textbooks-115-central-1','textbooks-115-central-2','textbooks-115-central-3','textbooks-115-central-4','textbooks-115-central-5','textbooks-115-islands-1','textbooks-115-south-1','textbooks-115-supplement-1','textbooks-115-south-2','textbooks-115-south-3','textbooks-115-east-1','textbooks-115-east-2','textbooks-115-east-3'];
- const data=await Promise.all(names.map(n=>fetch('data/'+n+'.json?v=1920').then(r=>r.json()).catch(()=>null)));
+ const data=await Promise.all(names.map(n=>fetch('data/'+n+'.json?v=1953').then(r=>r.json()).catch(()=>null)));
  names.forEach((n,i)=>DB[n]=data[i]);
  DB.roster=DB['schools-roster-115']||[];
  DB.textbooks=names.filter(n=>n.startsWith('textbooks-')).flatMap(n=>DB[n]||[]);
