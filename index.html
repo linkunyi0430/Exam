@@ -78,6 +78,7 @@ footer{padding:24px;text-align:center;color:var(--muted);font-size:14px}
    <div class="step"><b>② 篩選試卷</b>依出版社、科目、年級、學年度挑卷</div>
    <div class="step"><b>③ 下載列印</b>A4、實際大小列印，先檢查是否切邊</div>
   </div>
+  <footer>資料持續更新中，實際教科書版本以學校公告為準。<br>本站資料均由網路上公開資料收集彙整而來，相關版權均為原本作者／單位所擁有，我們僅做資料收集。</footer>
  </div>
 </header>
 <main>
@@ -120,7 +121,6 @@ footer{padding:24px;text-align:center;color:var(--muted);font-size:14px}
   <p class="muted" id="notice"></p>
  </section>
 </main>
-<footer>資料持續更新中，實際教科書版本以學校公告為準。<br>本站資料均由網路上公開資料收集彙整而來，相關版權均為原本作者／單位所擁有。</footer>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -238,7 +238,7 @@ function examCard(e){
  return `<article class="exam"><h3>${esc(e.title||'未命名試卷')}</h3>
   <div class="meta">${tags}</div>
   <p class="src">${esc(e.city||'')} ${esc(e.school||'')}${e.unitRange?'｜範圍：'+esc(e.unitRange):''}<br>
-  來源：${esc(e.sourceName||'學校官網')}（${esc(e.sourceType||'官網公開')}）｜${quality}${e.pages?'｜'+e.pages+'頁':''}</p>
+  來源：${e.sourceType==='官網公開'?esc(e.sourceName||'學校官網'):'網路公開資料收集'}｜${quality}${e.pages?'｜'+e.pages+'頁':''}</p>
   ${buttons}
   <p class="print-hint">列印提示：A4、實際大小（100%），先印一頁檢查切邊與清晰度。</p></article>`;
 }
