@@ -7,42 +7,43 @@
 <meta name="description" content="全國國小教科書版本查詢與近5年段考試卷索引，依出版社、科目、年級、學年度篩選，附答案標示與下載列印提示。現行課綱：108課綱。">
 <style>
 *{box-sizing:border-box}
-:root{--green:#14532d;--green2:#1b7a43;--bg:#f4f6f4;--ink:#1c2430;--muted:#5b6b7a;--line:#d7dee5;--chip:#e8f5e9;--warn:#fff7e6}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55}
-header{background:linear-gradient(160deg,#0f4023,var(--green));color:#fff;padding:26px 18px 22px}
-.wrap{max-width:1080px;margin:auto}
-h1{margin:0 0 6px;font-size:30px;letter-spacing:.02em}
-header p{margin:0;opacity:.92}
-main{max-width:1080px;margin:auto;padding:14px 14px 30px}
-.card{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 12px #00000014}
-h2{margin:0 0 10px;font-size:22px}
-h3{margin:0 0 8px;font-size:19px;line-height:1.4}
+:root{--ink:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--bg:#f5f5f7;--card:#fff;--dark:#1d1d1f;--dark2:#2c2c2e}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro TC","SF Pro Text","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+header{background:linear-gradient(180deg,#2c2c2e,#1d1d1f);color:#f5f5f7;padding:44px 18px 30px}
+.wrap{max-width:1024px;margin:auto}
+h1{margin:0 0 8px;font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+header p{margin:0;color:#d6d6db;font-size:18px}
+main{max-width:1024px;margin:auto;padding:18px 14px 36px}
+.card{background:var(--card);border-radius:22px;padding:24px;margin:16px 0;box-shadow:0 4px 24px rgba(0,0,0,.06)}
+h2{margin:0 0 12px;font-size:24px;font-weight:700;letter-spacing:-.01em}
+h3{margin:0 0 8px;font-size:19px;font-weight:600;line-height:1.4}
 .muted{color:var(--muted);font-size:15px}
-.tag{display:inline-block;background:var(--chip);color:var(--green);padding:3px 10px;border-radius:99px;margin:2px 2px 2px 0;font-size:14px;font-weight:600}
-.tag.gray{background:#eef2f5;color:#41505e}
-.tag.amber{background:var(--warn);color:#8a5a00}
-.bigsearch{display:flex;gap:10px;margin-top:12px}
-.bigsearch input{flex:1;min-width:0;padding:15px 16px;font-size:19px;border:2px solid #fff;border-radius:14px}
-.bigsearch button{flex:0 0 auto;padding:0 22px;font-size:18px;font-weight:700;border:0;border-radius:14px;background:#ffb300;color:#3a2a00;cursor:pointer;min-height:56px}
+.tag{display:inline-block;background:#f5f5f7;color:#1d1d1f;padding:4px 11px;border-radius:99px;margin:2px 2px 2px 0;font-size:14px;font-weight:600}
+.tag.gray{background:#ececf0;color:#48484a}
+.tag.amber{background:#fff4e0;color:#7a4a00}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.step{background:#ffffff22;border-radius:12px;padding:10px 12px;font-size:15px}
-.step b{display:block;font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.step{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;font-size:15px;color:#f5f5f7}
+.step b{display:block;font-size:16px;margin-bottom:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 label{font-size:15px;color:var(--muted);font-weight:600}
-select,input[type=search]{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;margin-top:5px;font-size:17px;background:#fff;color:var(--ink);min-height:50px}
-.chiprow{margin:8px 0 2px}
-.chiprow .lbl{display:block;font-size:15px;color:var(--muted);font-weight:600;margin-bottom:6px}
-.chip{appearance:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:10px 16px;margin:0 6px 8px 0;font-size:16px;cursor:pointer;min-height:46px}
-.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+select,input[type=search]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-top:6px;font-size:17px;background:#fff;color:var(--ink);min-height:50px;outline:none;transition:border-color .2s,box-shadow .2s}
+select:focus,input[type=search]:focus{border-color:#1d1d1f;box-shadow:0 0 0 4px rgba(0,0,0,.08)}
+.chiprow{margin:10px 0 2px}
+.chiprow .lbl{display:block;font-size:15px;color:var(--muted);font-weight:600;margin-bottom:7px}
+.chip{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:10px 17px;margin:0 6px 8px 0;font-size:16px;cursor:pointer;min-height:46px;transition:all .18s cubic-bezier(.25,.8,.25,1)}
+.chip:hover{border-color:#86868b}
+.chip[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff;font-weight:600}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
 .check{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink);cursor:pointer;padding:8px 0}
-.check input{width:22px;height:22px;accent-color:var(--green)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--green2);color:#fff;text-decoration:none;padding:13px 20px;border-radius:12px;margin:8px 8px 0 0;font-size:17px;font-weight:700;min-height:52px;border:1.5px solid var(--green2);cursor:pointer}
-.btn.alt{background:#fff;color:var(--green);border-color:var(--green)}
+.check input{width:22px;height:22px;accent-color:#1d1d1f}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--dark);color:#fff;text-decoration:none;padding:13px 22px;border-radius:99px;margin:8px 8px 0 0;font-size:17px;font-weight:600;min-height:52px;border:1px solid var(--dark);cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:#3a3a3c}
+.btn.alt{background:#fff;color:var(--ink);border-color:#86868b}
+.btn.alt:hover{background:#f5f5f7}
 .btn.ghost{background:#fff;color:var(--muted);border-color:var(--line);font-weight:600}
-.btn:active{transform:scale(.98)}
-#count{font-size:17px;font-weight:700;color:var(--green);margin:14px 0 4px}
-.exam{border:1.5px solid #e3eae4;border-radius:14px;padding:16px;margin:12px 0;background:#fff}
+.btn:active{transform:scale(.97)}
+#count{font-size:17px;font-weight:700;color:var(--ink);margin:16px 0 4px}
+.exam{border:1px solid #e8e8ed;border-radius:18px;padding:18px;margin:12px 0;background:#fff}
 .exam .meta{margin:6px 0 2px}
 .exam .src{color:var(--muted);font-size:15px;margin:6px 0 0}
 .print-hint{color:var(--muted);font-size:14px;margin:8px 0 0}
@@ -50,20 +51,19 @@ select,input[type=search]{width:100%;padding:12px;border:1.5px solid var(--line)
 .empty .btn{margin-top:12px}
 #moreWrap{text-align:center;margin:18px 0 6px}
 #moreBtn{min-width:min(420px,100%)}
-.school{border:1.5px solid #e3eae4;border-radius:14px;padding:16px;margin:12px 0}
-.booktag{appearance:none;border:1.5px solid #bfe0c9;background:var(--chip);color:var(--green);border-radius:99px;padding:9px 14px;margin:0 6px 8px 0;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
-.booktag:hover{background:#d3ecd9}
-footer{padding:24px;text-align:center;color:var(--muted);font-size:14px}
+.school{border:1px solid #e8e8ed;border-radius:18px;padding:18px;margin:12px 0}
+.booktag{appearance:none;border:1px solid var(--line);background:#f5f5f7;color:var(--ink);border-radius:99px;padding:9px 15px;margin:0 6px 8px 0;font-size:15px;font-weight:600;cursor:pointer;min-height:44px;transition:all .15s}
+.booktag:hover{background:#e8e8ed}
+footer{padding:18px 0 0;text-align:left;color:#a1a1a6;font-size:14px;line-height:1.7}
 .loading{text-align:center;padding:40px;color:var(--muted);font-size:18px}
 @media(max-width:640px){
  body{font-size:16px}
- h1{font-size:26px}
+ h1{font-size:30px}
+ header{padding:32px 16px 24px}
  .steps{grid-template-columns:1fr}
  .grid{grid-template-columns:1fr 1fr}
- .card{padding:15px}
+ .card{padding:18px;border-radius:18px}
  .btn{width:100%;margin-right:0}
- .exam .btn.alt{width:100%}
- .bigsearch button{padding:0 16px}
 }
 </style>
 </head>
@@ -72,7 +72,7 @@ footer{padding:24px;text-align:center;color:var(--muted);font-size:14px}
  <div class="wrap">
   <h1>國小考試卷資料庫</h1>
   <p>全國國小教科書版本＋近5年段考試卷，找卷、下載、列印一次完成。現行課綱：108課綱（十二年國民基本教育課程綱要）・115學年度</p>
-  <div id="stats" style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0"></div><div id="updateStatus" style="background:#fff7e6;color:#333;border:1px solid #f0d9a0;border-radius:14px;padding:12px 16px;margin:10px 0;line-height:1.7"><b>更新狀態</b>（最後更新：2026-12-27）<br>全國學校名錄與 115 學年度教科書版本已齊全（2,653 校）。</div>
+  <div id="stats" style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0"></div><div id="updateStatus" style="background:rgba(255,255,255,.08);color:#f5f5f7;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 16px;margin:10px 0;line-height:1.7"><b>更新狀態</b>（最後更新：2026-12-27）<br>全國學校名錄與 115 學年度教科書版本已齊全（2,653 校）。</div>
   <div class="steps">
    <div class="step"><b>① 查學校版本</b>輸入學校名稱，確認孩子年級與科目用哪一版</div>
    <div class="step"><b>② 篩選試卷</b>依出版社、科目、年級、學年度挑卷</div>
@@ -252,7 +252,7 @@ function renderExams(){
  $('moreWrap').hidden=shown>=list.length;
  if(shown<list.length)$('moreBtn').textContent=`載入更多試卷（還有 ${list.length-shown} 份）`;
 }
-function previewExam(id){const e=DB.exams.find(x=>x.id===id);if(!e)return;const pdf=e.downloadUrl||e.directDownloadUrl;if(pdf&&pdf.includes('affairs.kh.edu.tw')){window.open(encodeURI(pdf).replace(/\(/g,'%28').replace(/\)/g,'%29'),'_blank');return}const w=window.open('','_blank');let body='';if(pdf&&(/\.pdf(\?|$)/i.test(pdf)||pdf.includes('drive.google.com')||/\.pdf$/i.test(e.title||''))){const abs=pdf.startsWith('http')?pdf:new URL(pdf,location.href).href;const dm=abs.match(/drive\.google\.com\/uc\?export=download&id=([^&]+)/);body=dm?'<iframe src="https://drive.google.com/file/d/'+dm[1]+'/preview" style="width:100%;height:92vh;border:0"></iframe>':'<iframe src="https://docs.google.com/viewer?url='+encodeURIComponent(abs)+'&embedded=true" style="width:100%;height:92vh;border:0"></iframe>'}else if(e.directImageUrls&&e.directImageUrls.length){body=e.directImageUrls.map(u=>'<img src="'+u+'" style="width:100%;display:block;margin-bottom:12px">').join('')}else if(pdf){body='<p style="font-size:18px;padding:20px">此檔案格式無法直接預覽，請下載後開啟。</p>'}const dl=pdf?'<a href="'+pdf+'" download target="_blank" style="display:inline-block;font-size:18px;padding:10px 22px;margin:8px 8px 0 0;background:#fff;color:#14532d;border-radius:10px;text-decoration:none;font-weight:bold">⬇ 下載試卷</a>':'';const ans=(e.answerUrl||e.directAnswerUrl)?'<a href="'+(e.answerUrl||e.directAnswerUrl)+'" download target="_blank" style="display:inline-block;font-size:18px;padding:10px 22px;margin:8px 8px 0 0;background:#fff;color:#14532d;border-radius:10px;text-decoration:none;font-weight:bold">下載答案</a>':'';w.document.write('<title>預覽：'+e.title+'</title><style>body{margin:0;font-family:sans-serif;background:#eee}header{padding:12px;background:#14532d;color:#fff}@media print{header{display:none}}</style><header><b>'+e.title+'</b><br>'+dl+ans+'<button onclick="window.print()" style="font-size:18px;padding:10px 22px;margin-top:8px;border:0;border-radius:10px;font-weight:bold;cursor:pointer">列印</button></header>'+body);w.document.close()}async function downloadImages(id){const e=DB.exams.find(x=>x.id===id);if(!e)return;for(let i=0;i<e.directImageUrls.length;i++){try{const r=await fetch(e.directImageUrls[i]);const b=await r.blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=e.title+'-第'+(i+1)+'頁.webp';a.click();await new Promise(s=>setTimeout(s,600))}catch(_){window.open(e.directImageUrls[i],'_blank')}}}function printImages(id){const e=DB.exams.find(x=>x.id===id);if(!e)return;const w=window.open('','_blank');w.document.write('<title>'+e.title+'</title><style>body{margin:0}img{width:100%;display:block;page-break-after:always}@media print{button{display:none}}</style><button onclick="window.print()" style="font-size:20px;padding:14px 28px;margin:12px">列印試卷</button>'+e.directImageUrls.map(u=>'<img src="'+u+'">').join(''));w.document.close()}function fillStats(){const ex=DB.exams;const pub=p=>ex.filter(e=>e.publisher===p).length;const schools=new Set(ex.map(e=>e.school)).size;const box=(n,l)=>'<div style="background:rgba(255,255,255,.14);border-radius:14px;padding:12px 18px;min-width:120px"><b style="font-size:24px;display:block">'+n+'</b>'+l+'</div>';$('stats').innerHTML=box('2,653','所國小版本資料')+box(ex.length.toLocaleString(),'份考試卷')+box(schools,'所學校試卷')+box(pub('康軒'),'康軒版試卷')+box(pub('南一'),'南一版試卷')+box(pub('翰林'),'翰林版試卷')}load().then(fillStats);
+function previewExam(id){const e=DB.exams.find(x=>x.id===id);if(!e)return;const pdf=e.downloadUrl||e.directDownloadUrl;if(pdf&&pdf.includes('affairs.kh.edu.tw')){window.open(encodeURI(pdf).replace(/\(/g,'%28').replace(/\)/g,'%29'),'_blank');return}const w=window.open('','_blank');let body='';if(pdf&&(/\.pdf(\?|$)/i.test(pdf)||pdf.includes('drive.google.com')||/\.pdf$/i.test(e.title||''))){const abs=pdf.startsWith('http')?pdf:new URL(pdf,location.href).href;const dm=abs.match(/drive\.google\.com\/uc\?export=download&id=([^&]+)/);body=dm?'<iframe src="https://drive.google.com/file/d/'+dm[1]+'/preview" style="width:100%;height:92vh;border:0"></iframe>':'<iframe src="https://docs.google.com/viewer?url='+encodeURIComponent(abs)+'&embedded=true" style="width:100%;height:92vh;border:0"></iframe>'}else if(e.directImageUrls&&e.directImageUrls.length){body=e.directImageUrls.map(u=>'<img src="'+u+'" style="width:100%;display:block;margin-bottom:12px">').join('')}else if(pdf){body='<p style="font-size:18px;padding:20px">此檔案格式無法直接預覽，請下載後開啟。</p>'}const dl=pdf?'<a href="'+pdf+'" download target="_blank" style="display:inline-block;font-size:18px;padding:10px 22px;margin:8px 8px 0 0;background:#fff;color:#1d1d1f;border-radius:10px;text-decoration:none;font-weight:bold">⬇ 下載試卷</a>':'';const ans=(e.answerUrl||e.directAnswerUrl)?'<a href="'+(e.answerUrl||e.directAnswerUrl)+'" download target="_blank" style="display:inline-block;font-size:18px;padding:10px 22px;margin:8px 8px 0 0;background:#fff;color:#1d1d1f;border-radius:10px;text-decoration:none;font-weight:bold">下載答案</a>':'';w.document.write('<title>預覽：'+e.title+'</title><style>body{margin:0;font-family:sans-serif;background:#eee}header{padding:12px;background:#1d1d1f;color:#fff}@media print{header{display:none}}</style><header><b>'+e.title+'</b><br>'+dl+ans+'<button onclick="window.print()" style="font-size:18px;padding:10px 22px;margin-top:8px;border:0;border-radius:10px;font-weight:bold;cursor:pointer">列印</button></header>'+body);w.document.close()}async function downloadImages(id){const e=DB.exams.find(x=>x.id===id);if(!e)return;for(let i=0;i<e.directImageUrls.length;i++){try{const r=await fetch(e.directImageUrls[i]);const b=await r.blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=e.title+'-第'+(i+1)+'頁.webp';a.click();await new Promise(s=>setTimeout(s,600))}catch(_){window.open(e.directImageUrls[i],'_blank')}}}function printImages(id){const e=DB.exams.find(x=>x.id===id);if(!e)return;const w=window.open('','_blank');w.document.write('<title>'+e.title+'</title><style>body{margin:0}img{width:100%;display:block;page-break-after:always}@media print{button{display:none}}</style><button onclick="window.print()" style="font-size:20px;padding:14px 28px;margin:12px">列印試卷</button>'+e.directImageUrls.map(u=>'<img src="'+u+'">').join(''));w.document.close()}function fillStats(){const ex=DB.exams;const pub=p=>ex.filter(e=>e.publisher===p).length;const schools=new Set(ex.map(e=>e.school)).size;const box=(n,l)=>'<div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 18px;min-width:120px"><b style="font-size:24px;display:block">'+n+'</b>'+l+'</div>';$('stats').innerHTML=box('2,653','所國小版本資料')+box(ex.length.toLocaleString(),'份考試卷')+box(schools,'所學校試卷')+box(pub('康軒'),'康軒版試卷')+box(pub('南一'),'南一版試卷')+box(pub('翰林'),'翰林版試卷')}load().then(fillStats);
 </script>
 </body>
 </html>
